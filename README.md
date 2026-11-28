@@ -23,3 +23,11 @@ GPL ライセンスの通り、このプロジェクトの成果物は現状の�
 - Swipe to fullscreen - 再生画面を上にスワイプして横画面にしたり、下にスワイプして縦画面に戻ったりできるようにします
 
 他にもあるかも……？
+
+## ビルド方法
+
+```bash
+./gradlew buildAndroid
+# for Windows
+.\gradlew.bat buildAndroid
+```
