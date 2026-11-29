@@ -3,7 +3,7 @@
 Android アプリ「ニコニコ動画」の各動作を良いものに変更するための [Morphe](https://morphe.software) パッチです。
 
 Morphe にソースを追加するには:  
-https://morphe.software/add-source?github=AioiLight/AL-SMILEPATCH
+https://morphe.software/add-source?github=AioiLight/AL-SMILEPATCH  
 
 ## 免責事項
 
@@ -23,6 +23,10 @@ GPL ライセンスの通り、このプロジェクトの成果物は現状の�
 - Swipe to fullscreen - 再生画面を上にスワイプして横画面にしたり、下にスワイプして縦画面に戻ったりできるようにします
 
 他にもあるかも……？
+
+## 既知の問題
+
+- 現時点では、「root 権限マウントモード」でのみの動作を確認しています。Firebase App Check による検証があるため、非 root 環境だとログイン周りに問題があります
 
 ## ビルド方法
 
