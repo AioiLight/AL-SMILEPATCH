@@ -1,3 +1,9 @@
+## 1.0.0-dev.1 (2026-12-07)
+
+### ✨ New Features
+
+* コメントに縁取りを追加するパッチの追加 ([f8f9ba0](https://github.com/AioiLight/AL-SMILEPATCH/commit/f8f9ba0cfc8b2a0900c17b88ace91054a8845b8c))
+
 ## 1.1.0 (2026-12-06)
 
 - 難読化に強いフィンガープリントに変更 (試験的)
