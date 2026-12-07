@@ -109,7 +109,7 @@ object CommentTextDrawFingerprint : Fingerprint(
 @Suppress("unused")
 val commentOutlinePatch = patch(
     name = "Add outline to comments",
-    description = "Adds a semi-transparent black outline with rounded joins around flowing comments (also applied to fixed comments, which share the same drawing code), on top of the existing drop shadow. The outline opacity can be adjusted with the \"Outline opacity (%)\" option.",
+    description = "Adds a black outline with comments. The outline opacity can be adjusted with the \"Outline opacity (%)\" option.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_NICOVIDEO)
@@ -118,8 +118,7 @@ val commentOutlinePatch = patch(
         key = "outlineOpacity",
         default = 50,
         title = "Outline opacity (%)",
-        description = "Opacity of the comment outline, as a percentage of each comment's own opacity. " +
-            "0 makes the outline invisible, 100 makes it fully opaque.",
+        description = "Opacity of the comment outline. 0 makes the outline invisible, 100 makes it fully opaque.",
         required = false,
     ) {
         it != null && it in 0..100

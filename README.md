@@ -15,6 +15,7 @@ GPL ライセンスの通り、このプロジェクトの成果物は現状の�
 
 ## 機能一覧
 
+- Add outline to comments - コメントに縁どりを追加します
 - Enable background play and PiP - ピクチャーインピクチャーをバックグラウンドで使えるようにします
 - Force PiP mode - ホーム画面に戻った時などに、ピクチャーインピクチャーにします
 - Long press for 2x speed - 再生画面を長押ししたとき、倍速で再生するようにします
