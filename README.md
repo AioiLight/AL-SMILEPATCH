@@ -21,6 +21,8 @@ GPL ライセンスの通り、このプロジェクトの成果物は現状の�
 - Show toast on startup - 起動時にトーストを表示して、パッチが当たっていることを確認できるようにします
 - Smooth comment rendering - 流れるコメントの滑らかさを向上させます
 - Swipe to fullscreen - 再生画面を上にスワイプして横画面にしたり、下にスワイプして縦画面に戻ったりできるようにします
+- True black dark theme - ダークモードを真っ黒にします (有機 EL ディスプレイ向け)
+- Use dynamic color accent - アクセントカラーとして端末のダイナミックカラー (Material You) を使用します
 
 他にもあるかも……？
 
