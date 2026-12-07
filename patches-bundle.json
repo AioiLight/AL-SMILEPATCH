@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-07T16:37:31",
-  "description": "## 1.0.0 (2026-12-07)\n\n### ✨ New Features\n\n* コメントに縁取りを追加するパッチの追加 ([f8f9ba0](https://github.com/AioiLight/AL-SMILEPATCH/commit/f8f9ba0cfc8b2a0900c17b88ace91054a8845b8c))",
-  "download_url": "https://github.com/AioiLight/AL-SMILEPATCH/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-07T17:09:57",
+  "description": "## [2.0.0-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v1.0.0...v2.0.0-dev.1) (2026-12-07)\n\n### ⚠ BREAKING CHANGES\n\n* セマンティックリリースを使用するため。\n* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします\n\n### ✨ New Features\n\n* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします ([ed8da63](https://github.com/AioiLight/AL-SMILEPATCH/commit/ed8da6364d8ba2be8c82798b00008b7369d72e51))\n* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします ([df5d938](https://github.com/AioiLight/AL-SMILEPATCH/commit/df5d9383fe4f0ca8cc197f58858437ddab531c4c))",
+  "download_url": "https://github.com/AioiLight/AL-SMILEPATCH/releases/download/v2.0.0-dev.1/patches-2.0.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "2.0.0-dev.1"
 }
