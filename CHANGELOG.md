@@ -1,3 +1,15 @@
+## [2.0.0-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v1.0.0...v2.0.0-dev.1) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* セマンティックリリースを使用するため。
+* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします
+
+### ✨ New Features
+
+* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします ([ed8da63](https://github.com/AioiLight/AL-SMILEPATCH/commit/ed8da6364d8ba2be8c82798b00008b7369d72e51))
+* GitHub Actions によるリリースワークフローにするため、 仕方なく破壊的変更としてマークします ([df5d938](https://github.com/AioiLight/AL-SMILEPATCH/commit/df5d9383fe4f0ca8cc197f58858437ddab531c4c))
+
 ## 1.0.0 (2026-12-07)
 
 ### ✨ New Features
@@ -16,4 +28,3 @@
 ## 1.0.0 (2026-11-28)
 
 initial release
-
