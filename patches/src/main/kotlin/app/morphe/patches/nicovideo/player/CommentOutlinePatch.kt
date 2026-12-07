@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
+import app.morphe.patcher.patch.intOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.nicovideo.shared.Constants.COMPATIBILITY_NICOVIDEO
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -77,18 +78,21 @@ object CommentTextDrawFingerprint : Fingerprint(
  *
  * - Plain path: one extra Canvas.drawText with a short-lived Paint copied
  *   from the fill paint (so typeface, text size and per-comment alpha are
- *   inherited), recolored black with the paint alpha halved (50% opacity
- *   relative to the comment itself: alpha = (fillAlpha + 1) shr 1, so a
- *   fully opaque comment gets exactly alpha 128; the stroke color itself
- *   stays opaque black so the alpha is applied exactly once), style
+ *   inherited), recolored black with the paint alpha scaled by the
+ *   "Outline opacity (%)" patch option p (default 50): the inserted code
+ *   computes alpha = (fillAlpha * p + 50) / 100 with integer arithmetic
+ *   (the +50 rounds to nearest), so at the default a fully opaque comment
+ *   gets exactly alpha 128, p = 100 keeps the fill alpha unchanged and
+ *   p = 0 makes the outline invisible; the stroke color itself stays
+ *   opaque black so the alpha is applied exactly once), style
  *   STROKE with round stroke joins, stroke width = textSize/8.
  *   The stroke is centred on the glyph outline, so the visible outline
  *   grows the glyph by textSize/16 on each side — proportional at any
  *   comment size setting.
  * - EmojiCompat path: a third StaticLayout built from a stroke copy of
- *   the fill layout's paint (same half-alpha black / STROKE / round-join
- *   / textSize-scaled settings), drawn at the same translated position
- *   before the two original layouts.
+ *   the fill layout's paint (same option-scaled-alpha black / STROKE /
+ *   round-join / textSize-scaled settings), drawn at the same translated
+ *   position before the two original layouts.
  *
  * All registers and insertion points are re-derived from the matched
  * method's own instructions (drawText / obtain / build / save / translate
@@ -105,12 +109,29 @@ object CommentTextDrawFingerprint : Fingerprint(
 @Suppress("unused")
 val commentOutlinePatch = patch(
     name = "Add outline to comments",
-    description = "Adds a semi-transparent black outline with rounded joins around flowing comments (also applied to fixed comments, which share the same drawing code), on top of the existing drop shadow.",
+    description = "Adds a semi-transparent black outline with rounded joins around flowing comments (also applied to fixed comments, which share the same drawing code), on top of the existing drop shadow. The outline opacity can be adjusted with the \"Outline opacity (%)\" option.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_NICOVIDEO)
 
+    val outlineOpacityOption = intOption(
+        key = "outlineOpacity",
+        default = 50,
+        title = "Outline opacity (%)",
+        description = "Opacity of the comment outline, as a percentage of each comment's own opacity. " +
+            "0 makes the outline invisible, 100 makes it fully opaque.",
+        required = false,
+    ) {
+        it != null && it in 0..100
+    }
+
     execute {
+        val opacityPercent = outlineOpacityOption.value ?: 50
+        if (opacityPercent !in 0..100) {
+            throw PatchException(
+                "Outline opacity must be between 0 and 100 percent, but was $opacityPercent",
+            )
+        }
         val method = CommentTextDrawFingerprint.method
         val instructions = method.implementation!!.instructions
 
@@ -195,8 +216,9 @@ val commentOutlinePatch = patch(
                 invoke-direct {v0, v$fillR}, Landroid/graphics/Paint;-><init>(Landroid/graphics/Paint;)V
                 invoke-virtual {v$fillR}, Landroid/graphics/Paint;->getAlpha()I
                 move-result v1
-                add-int/lit8 v1, v1, 0x1
-                shr-int/lit8 v1, v1, 0x1
+                mul-int/lit8 v1, v1, $opacityPercent
+                add-int/lit8 v1, v1, 0x32
+                div-int/lit8 v1, v1, 0x64
                 const v2, -0x1000000
                 invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
                 invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
@@ -229,8 +251,9 @@ val commentOutlinePatch = patch(
                 move-result-object v3
                 invoke-virtual {v3}, Landroid/graphics/Paint;->getAlpha()I
                 move-result v2
-                add-int/lit8 v2, v2, 0x1
-                shr-int/lit8 v2, v2, 0x1
+                mul-int/lit8 v2, v2, $opacityPercent
+                add-int/lit8 v2, v2, 0x32
+                div-int/lit8 v2, v2, 0x64
                 new-instance v1, Landroid/text/TextPaint;
                 invoke-direct {v1, v3}, Landroid/text/TextPaint;-><init>(Landroid/graphics/Paint;)V
                 sget-object v3, Landroid/graphics/Paint${'$'}Style;->STROKE:Landroid/graphics/Paint${'$'}Style;
