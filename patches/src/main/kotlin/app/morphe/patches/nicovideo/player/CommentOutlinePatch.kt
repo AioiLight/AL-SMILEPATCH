@@ -77,13 +77,18 @@ object CommentTextDrawFingerprint : Fingerprint(
  *
  * - Plain path: one extra Canvas.drawText with a short-lived Paint copied
  *   from the fill paint (so typeface, text size and per-comment alpha are
- *   inherited), recolored black, style STROKE, stroke width = textSize/8.
+ *   inherited), recolored black with the paint alpha halved (50% opacity
+ *   relative to the comment itself: alpha = (fillAlpha + 1) shr 1, so a
+ *   fully opaque comment gets exactly alpha 128; the stroke color itself
+ *   stays opaque black so the alpha is applied exactly once), style
+ *   STROKE with round stroke joins, stroke width = textSize/8.
  *   The stroke is centred on the glyph outline, so the visible outline
  *   grows the glyph by textSize/16 on each side — proportional at any
  *   comment size setting.
  * - EmojiCompat path: a third StaticLayout built from a stroke copy of
- *   the fill layout's paint, drawn at the same translated position before
- *   the two original layouts.
+ *   the fill layout's paint (same half-alpha black / STROKE / round-join
+ *   / textSize-scaled settings), drawn at the same translated position
+ *   before the two original layouts.
  *
  * All registers and insertion points are re-derived from the matched
  * method's own instructions (drawText / obtain / build / save / translate
@@ -100,7 +105,7 @@ object CommentTextDrawFingerprint : Fingerprint(
 @Suppress("unused")
 val commentOutlinePatch = patch(
     name = "Add outline to comments",
-    description = "Adds a black outline around flowing comments (also applied to fixed comments, which share the same drawing code), on top of the existing drop shadow.",
+    description = "Adds a semi-transparent black outline with rounded joins around flowing comments (also applied to fixed comments, which share the same drawing code), on top of the existing drop shadow.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_NICOVIDEO)
@@ -190,11 +195,15 @@ val commentOutlinePatch = patch(
                 invoke-direct {v0, v$fillR}, Landroid/graphics/Paint;-><init>(Landroid/graphics/Paint;)V
                 invoke-virtual {v$fillR}, Landroid/graphics/Paint;->getAlpha()I
                 move-result v1
+                add-int/lit8 v1, v1, 0x1
+                shr-int/lit8 v1, v1, 0x1
                 const v2, -0x1000000
                 invoke-virtual {v0, v2}, Landroid/graphics/Paint;->setColor(I)V
                 invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setAlpha(I)V
                 sget-object v1, Landroid/graphics/Paint${'$'}Style;->STROKE:Landroid/graphics/Paint${'$'}Style;
                 invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint${'$'}Style;)V
+                sget-object v1, Landroid/graphics/Paint${'$'}Join;->ROUND:Landroid/graphics/Paint${'$'}Join;
+                invoke-virtual {v0, v1}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint${'$'}Join;)V
                 invoke-virtual {v0}, Landroid/graphics/Paint;->getTextSize()F
                 move-result v1
                 const/high16 v2, 0x3e000000
@@ -220,10 +229,14 @@ val commentOutlinePatch = patch(
                 move-result-object v3
                 invoke-virtual {v3}, Landroid/graphics/Paint;->getAlpha()I
                 move-result v2
+                add-int/lit8 v2, v2, 0x1
+                shr-int/lit8 v2, v2, 0x1
                 new-instance v1, Landroid/text/TextPaint;
                 invoke-direct {v1, v3}, Landroid/text/TextPaint;-><init>(Landroid/graphics/Paint;)V
                 sget-object v3, Landroid/graphics/Paint${'$'}Style;->STROKE:Landroid/graphics/Paint${'$'}Style;
                 invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStyle(Landroid/graphics/Paint${'$'}Style;)V
+                sget-object v3, Landroid/graphics/Paint${'$'}Join;->ROUND:Landroid/graphics/Paint${'$'}Join;
+                invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setStrokeJoin(Landroid/graphics/Paint${'$'}Join;)V
                 const v3, -0x1000000
                 invoke-virtual {v1, v3}, Landroid/graphics/Paint;->setColor(I)V
                 invoke-virtual {v1, v2}, Landroid/graphics/Paint;->setAlpha(I)V
