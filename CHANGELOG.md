@@ -1,3 +1,11 @@
+## [2.0.1-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.0.0...v2.0.1-dev.1) (2026-12-20)
+
+### 🐛 Bug Fixes
+
+* 9.22.0 に対応 ([3d611f5](https://github.com/AioiLight/AL-SMILEPATCH/commit/3d611f53683d75e726d3c14ab0b7d31f856119ac))
+* 9.22.1 に対応 ([1c9d288](https://github.com/AioiLight/AL-SMILEPATCH/commit/1c9d288d22ac6ae76e05d2a66c6884e460c1e038))
+* プレイヤー系のパッチのフック先を変更 ([74e0d86](https://github.com/AioiLight/AL-SMILEPATCH/commit/74e0d863fda819b6ee21ba45f2d5ab3a9364987c))
+
 ## [2.0.0](https://github.com/AioiLight/AL-SMILEPATCH/compare/v1.0.0...v2.0.0) (2026-12-07)
 
 ### ⚠ BREAKING CHANGES

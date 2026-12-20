@@ -1,12 +1,12 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.0** (`main`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.0.1-dev.1** (`dev`) · **10 patches** across **1 app** · back to [README](README.md)
 
 ---
 
 ## Niconico (jp.nicovideo.android)
 
-**Supported versions:** `9.20.0` `9.21.0`
+**Supported versions:** `9.20.0` `9.21.0` `9.22.0` `9.22.1`
 
 | Patch | Details |
 |---|---|
