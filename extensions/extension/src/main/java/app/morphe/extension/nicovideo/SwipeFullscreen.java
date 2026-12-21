@@ -58,6 +58,14 @@ import java.util.WeakHashMap;
  * (still fired on release past the existing threshold). The preview only
  * engages in the same mode/direction combinations the release action
  * would fire in, and never during a hold-for-2x.
+ *
+ * v11: mini-player exclusion. The in-app small-window state is a
+ * scale/translate transform of the player container and the
+ * display-mode enum stays PORTRAIT, so neither the mode check nor
+ * the old layout-rect size gate (getGlobalVisibleRect ignores
+ * transforms) excluded it, and swipes/holds fired in the mini
+ * player. Gestures now require fragment.Y() (is-mini-player) to be
+ * false and the player's effective on-screen size to be main-sized.
  */
 public final class SwipeFullscreen {
 
@@ -256,7 +264,14 @@ public final class SwipeFullscreen {
                     state.tracking = true;
                     state.handled = false;
                     state.previewRejected = false;
-                    View player = findMainPlayerView(rootView);
+                    // In-app mini-player (small window) state: the
+                    // display-mode enum has no mini-player value (it
+                    // stays PORTRAIT), so mode checks alone cannot
+                    // exclude it. Ask the fragment directly and also
+                    // require the player's effective on-screen size
+                    // (findMainPlayerView) to be main-player sized.
+                    View player = isMiniPlayer(fragment)
+                            ? null : findMainPlayerView(rootView);
                     state.playerViewRef = player != null
                             ? new WeakReference<View>(player) : null;
                     state.downInsidePlayer = player != null
@@ -293,7 +308,8 @@ public final class SwipeFullscreen {
                         break;
                     }
                     state.tracking = false;
-                    if (!state.downInsidePlayer || fragment == null) {
+                    if (!state.downInsidePlayer || fragment == null
+                            || isMiniPlayer(fragment)) {
                         break;
                     }
                     float dx = event.getRawX() - state.downX;
@@ -322,6 +338,9 @@ public final class SwipeFullscreen {
                                 @Override
                                 public void run() {
                                     try {
+                                        if (isMiniPlayer(frag)) {
+                                            return;
+                                        }
                                         Object mode = currentMode(frag);
                                         boolean landscape = isLandscapeMode(mode)
                                                 || isPortraitFullscreenMode(mode);
@@ -378,7 +397,7 @@ public final class SwipeFullscreen {
                         return; // It became a drag/swipe, not a hold.
                     }
                     Object fragment = callback.fragmentRef.get();
-                    if (fragment == null) {
+                    if (fragment == null || isMiniPlayer(fragment)) {
                         return;
                     }
                     float current = getSpeed(fragment);
@@ -468,8 +487,14 @@ public final class SwipeFullscreen {
         if (player == null) {
             return null;
         }
-        Rect rect = new Rect();
-        if (!player.getGlobalVisibleRect(rect)) {
+        // The in-app mini-player is implemented by scaling/translating
+        // the player container, not by resizing the player view, and
+        // getGlobalVisibleRect() does not account for view transforms.
+        // Measuring the layout rect therefore reported a full-width
+        // player even in the small-window state. Use the effective
+        // on-screen rect (location + cumulative scale) instead.
+        Rect rect = effectiveScreenRect(player);
+        if (rect == null) {
             return null;
         }
         android.util.DisplayMetrics metrics =
@@ -483,9 +508,61 @@ public final class SwipeFullscreen {
     }
 
     private static boolean isInsideView(View view, MotionEvent event) {
-        Rect rect = new Rect();
-        return view.getGlobalVisibleRect(rect)
+        Rect rect = effectiveScreenRect(view);
+        return rect != null
                 && rect.contains((int) event.getRawX(), (int) event.getRawY());
+    }
+
+    /**
+     * The view's on-screen bounds including ancestor scale/translation
+     * (the mini-player transform), or null if not laid out.
+     * getLocationOnScreen() already maps the origin through ancestor
+     * transforms; the size is the layout size times the cumulative
+     * scale up the parent chain.
+     */
+    private static Rect effectiveScreenRect(View view) {
+        if (view.getWidth() == 0 || view.getHeight() == 0) {
+            return null;
+        }
+        int[] location = new int[2];
+        view.getLocationOnScreen(location);
+        float scaleX = 1f;
+        float scaleY = 1f;
+        View current = view;
+        while (current != null) {
+            scaleX *= current.getScaleX();
+            scaleY *= current.getScaleY();
+            android.view.ViewParent parent = current.getParent();
+            current = parent instanceof View ? (View) parent : null;
+        }
+        int width = Math.round(view.getWidth() * scaleX);
+        int height = Math.round(view.getHeight() * scaleY);
+        if (width <= 0 || height <= 0) {
+            return null;
+        }
+        return new Rect(location[0], location[1],
+                location[0] + width, location[1] + height);
+    }
+
+    /**
+     * True while the player is in the in-app mini-player (small
+     * window) state. VideoPlayerFragment.Y() delegates to the
+     * mini-player transform manager's is-mini-player state; the
+     * display-mode enum has no mini-player value (it stays PORTRAIT),
+     * so this is the only direct signal. Name and semantics verified
+     * identical in 9.20.0, 9.21.0 and 9.22.x. The effective-size gate
+     * in findMainPlayerView is the fallback if this ever breaks.
+     */
+    private static boolean isMiniPlayer(Object fragment) {
+        if (fragment == null) {
+            return false;
+        }
+        try {
+            Method y = fragment.getClass().getMethod("Y");
+            return Boolean.TRUE.equals(y.invoke(fragment));
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------
@@ -548,6 +625,9 @@ public final class SwipeFullscreen {
     /** Same mode/direction gate the release action uses. */
     private static boolean previewAllowed(Object fragment, boolean swipeUp) {
         try {
+            if (isMiniPlayer(fragment)) {
+                return false;
+            }
             Object mode = currentMode(fragment);
             if (swipeUp) {
                 return !isLandscapeMode(mode);
