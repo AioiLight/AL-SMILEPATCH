@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.0.1-dev.1** (`dev`) · **10 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.1.0-dev.1** (`dev`) · **12 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -11,9 +11,11 @@
 | Patch | Details |
 |---|---|
 | **Add outline to comments** | Adds a black outline with comments. The outline opacity can be adjusted with the "Outline opacity (%)" option.<br><sub>Options: Outline opacity (%)</sub> |
+| **Block display ads** | Blocks display ads (banner and native ads) such as the home, search results and the watch page. |
 | **Block video ads** | Blocks video ads in video player. |
 | **Enable background play and PiP** | Enable background play and PiP (Picture-in-Picture). |
 | **Force PiP mode** | Automatically enters PiP (Picture-in-Picture) when leaving the app. |
+| **Hide Shorts section** | Removes the Shorts (ショート) carousel items. |
 | **Long press for 2x speed** | Long press the video-player to play at 2x speed while held. |
 | **Show toast on startup** | Shows a toast when the app launches. So you can confirm the patches are active. |
 | **Smooth comment rendering** | Makes the scrolling of comments smoother. |

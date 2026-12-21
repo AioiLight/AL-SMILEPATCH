@@ -1,3 +1,11 @@
+## [2.1.0-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.0.1-dev.1...v2.1.0-dev.1) (2026-12-21)
+
+### ✨ New Features
+
+* ショート動画セクションを非表示にするパッチの追加 [#3](https://github.com/AioiLight/AL-SMILEPATCH/issues/3) ([1759f3f](https://github.com/AioiLight/AL-SMILEPATCH/commit/1759f3fd6061129506d900962e28613a3dd70c33))
+* ディスプレイ広告をブロックするパッチの追加 [#1](https://github.com/AioiLight/AL-SMILEPATCH/issues/1) ([3742423](https://github.com/AioiLight/AL-SMILEPATCH/commit/3742423c519b770e1b721eab0102806632fd0eb4))
+* 動画プレイヤーのスワイプによるフルスクリーン切り替えについて、アニメーションを追加する ([b587282](https://github.com/AioiLight/AL-SMILEPATCH/commit/b5872822603297d5a043a99dc722ab2bc6c2056e))
+
 ## [2.0.1-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.0.0...v2.0.1-dev.1) (2026-12-20)
 
 ### 🐛 Bug Fixes
