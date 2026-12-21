@@ -1,3 +1,10 @@
+## [2.1.0-dev.2](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.1.0-dev.1...v2.1.0-dev.2) (2026-12-21)
+
+### 🐛 Bug Fixes
+
+* アプリ内ポップアップ再生のとき、ジェスチャーが効かないようにする ([fdae7f6](https://github.com/AioiLight/AL-SMILEPATCH/commit/fdae7f622b4e2b82c726f3bfd1ef6e55704fb7ef))
+* 再生中のみ、PiP を 行う ([8b228f4](https://github.com/AioiLight/AL-SMILEPATCH/commit/8b228f4050e88046a9d3aee25ea366cb079abe2e))
+
 ## [2.1.0-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.0.1-dev.1...v2.1.0-dev.1) (2026-12-21)
 
 ### ✨ New Features
