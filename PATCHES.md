@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.2.0** (`main`) · **12 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.3.0-dev.1** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -11,6 +11,7 @@
 | Patch | Details |
 |---|---|
 | **Add outline to comments** | Adds a black outline with comments. The outline opacity can be adjusted with the "Outline opacity (%)" option.<br><sub>Options: Outline opacity (%)</sub> |
+| **Adjustable max displayed comments** | Allows the number of comments displayed on the screen (default: 40) to be changed.<br><sub>Options: Max displayed comments</sub> |
 | **Block display ads** | Blocks display ads (banner and native ads) such as the home, search results and the watch page. |
 | **Block video ads** | Blocks video ads in video player. |
 | **Enable background play and PiP** | Enable background play and PiP (Picture-in-Picture). |
