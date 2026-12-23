@@ -1,3 +1,9 @@
+## [2.3.0-dev.2](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.3.0-dev.1...v2.3.0-dev.2) (2026-12-23)
+
+### ✨ New Features
+
+* コメントのレイアウトをキャッシュして描画処理負荷を下げるパッチの追加 ([c70afff](https://github.com/AioiLight/AL-SMILEPATCH/commit/c70afffe1f2f98bbd6751db27a629401cfb5221e))
+
 ## [2.3.0-dev.1](https://github.com/AioiLight/AL-SMILEPATCH/compare/v2.2.0...v2.3.0-dev.1) (2026-12-23)
 
 ### ✨ New Features

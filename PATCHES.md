@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.3.0-dev.1** (`dev`) · **13 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.3.0-dev.2** (`dev`) · **14 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -18,6 +18,7 @@
 | **Force PiP mode** | Automatically enters PiP (Picture-in-Picture) when leaving the app. |
 | **Hide Shorts section** | Removes the Shorts (ショート) carousel items. |
 | **Long press for 2x speed** | Long press the video-player to play at 2x speed while held. |
+| **Optimize comment rendering** | [EXPERIMENTAL FEATURE] To cache comment layouts, optimizes comment rendering. |
 | **Show toast on startup** | Shows a toast when the app launches. So you can confirm the patches are active. |
 | **Smooth comment rendering** | Makes the scrolling of comments smoother. |
 | **Swipe to fullscreen** | Swipe up on the video to enter landscape fullscreen. Swipe down to return to portrait. |

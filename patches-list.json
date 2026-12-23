@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.3.0-dev.1",
+  "version": "2.3.0-dev.2",
   "patches": [
     {
       "name": "Add outline to comments",
@@ -362,6 +362,54 @@
       "name": "Long press for 2x speed",
       "description": "Long press the video-player to play at 2x speed while held.",
       "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.nicovideo.android",
+          "name": "Niconico",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#C08814",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.20.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.21.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.22.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.22.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Optimize comment rendering",
+      "description": "[EXPERIMENTAL FEATURE] To cache comment layouts, optimizes comment rendering.",
+      "default": false,
       "category": null,
       "compatiblePackages": [
         {
