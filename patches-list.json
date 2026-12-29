@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.3.0",
+  "version": "2.4.0-dev.1",
   "patches": [
     {
       "name": "Add outline to comments",
@@ -54,7 +54,7 @@
           "title": "Outline opacity (%)",
           "description": "Opacity of the comment outline. 0 makes the outline invisible, 100 makes it fully opaque.",
           "required": false,
-          "type": "kotlin.Int",
+          "type": "int (Kotlin reflection is not available)",
           "default": 50,
           "values": null
         }
@@ -112,7 +112,7 @@
           "title": "Max displayed comments",
           "description": "Maximum number of comments displayed on the screen (default: 40). Excessively high values may cause performance issues.",
           "required": false,
-          "type": "kotlin.Int",
+          "type": "int (Kotlin reflection is not available)",
           "default": 100,
           "values": null
         }
@@ -409,6 +409,54 @@
     {
       "name": "Optimize comment rendering",
       "description": "[EXPERIMENTAL FEATURE] To cache comment layouts, optimizes comment rendering.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "jp.nicovideo.android",
+          "name": "Niconico",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#C08814",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.20.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.21.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.22.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "9.22.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Predictive back gesture for player",
+      "description": "[OMAKENO FEATURE] Adds \"Predictive back gesture\" animation when minimizing the video player.",
       "default": false,
       "category": null,
       "compatiblePackages": [

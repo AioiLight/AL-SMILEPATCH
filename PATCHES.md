@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.3.0** (`main`) · **14 patches** across **1 app** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.4.0-dev.1** (`dev`) · **15 patches** across **1 app** · back to [README](README.md)
 
 ---
 
@@ -19,6 +19,7 @@
 | **Hide Shorts section** | Removes the Shorts (ショート) carousel items. |
 | **Long press for 2x speed** | Long press the video-player to play at 2x speed while held. |
 | **Optimize comment rendering** | [EXPERIMENTAL FEATURE] To cache comment layouts, optimizes comment rendering. |
+| **Predictive back gesture for player** | [OMAKENO FEATURE] Adds "Predictive back gesture" animation when minimizing the video player. |
 | **Show toast on startup** | Shows a toast when the app launches. So you can confirm the patches are active. |
 | **Smooth comment rendering** | Makes the scrolling of comments smoother. |
 | **Swipe to fullscreen** | Swipe up on the video to enter landscape fullscreen. Swipe down to return to portrait. |
