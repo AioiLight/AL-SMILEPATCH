@@ -1,6 +1,6 @@
 # AL-SMILEPATCH
 
-Android アプリ「ニコニコ動画」の各動作を良いものに変更するための [Morphe](https://morphe.software) パッチです。
+Android アプリ「ニコニコ動画」の各動作をより良いものに変更するための [Morphe](https://morphe.software) パッチです。
 
 Morphe にソースを追加するには:  
 https://morphe.software/add-source?github=AioiLight/AL-SMILEPATCH  
@@ -30,6 +30,8 @@ GPL ライセンスの通り、このプロジェクトの成果物は現状の�
 - Use dynamic color accent - アクセントカラーとして端末のダイナミックカラー (Material You) を使用します
 
 他にもあるかも……？
+
+※【試験的機能】や【おまけ機能】は、動作が不安定だったり、予告なく廃止する可能性があったりする機能です。
 
 ## 既知の問題
 
